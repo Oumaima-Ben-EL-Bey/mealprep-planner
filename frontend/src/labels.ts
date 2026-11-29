@@ -79,3 +79,10 @@ export function regionLabel(region: string | null): string {
     if (!region) return ''
     return COUNTRY_LABELS[region] ?? region
 }
+
+// Modi für das Überraschungsgericht: Name und Erklärung (erscheint beim Darüberfahren)
+export const RANDOM_MODE_LABELS: Record<string, { label: string, hint: string }> = {
+    ADVENTURE: {label: 'Abenteuer', hint: 'Irgendein Gericht aus aller Welt. Es kann auch mal Frühstück zum Abendessen geben.'},
+    CATEGORY: {label: 'Passend', hint: 'Ein Zufallsgericht aus der Kategorie, die unten ausgewählt ist. Bei "Alle" wie Abenteuer.'},
+    PANTRY: {label: 'Aus dem Vorrat', hint: 'Ein Gericht mit einer Zutat, die du schon zu Hause hast.'},
+}

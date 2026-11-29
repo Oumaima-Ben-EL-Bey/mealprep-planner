@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import type { RecipeDetail } from '../types/recipe'
 import { saveExternalRecipe } from '../api/recipeApi'
+import Icon from './Icon'
+import { ACTION_ICONS } from '../icons'
 
 type RecipeActionsProps = {
     recipe: RecipeDetail
@@ -37,32 +39,36 @@ function RecipeActions({ recipe, onDelete, onSaved }: RecipeActionsProps) {
     }
 
     return (
-        <div>
+        <div className="detail-actions">
             {recipe.id === null && (
-                <button onClick={handleSave} disabled={saving}>
+                <button type="button" className="btn" onClick={handleSave} disabled={saving}>
+                    <Icon svg={ACTION_ICONS.speichern} size={18}/>
                     {saving ? 'Wird gespeichert …' : 'In meiner Sammlung speichern'}
                 </button>
             )}
 
-            {recipe.id !== null && recipe.externalId === null && (
-                <button onClick={() => navigate(`/recipes/${recipe.id}/edit`)}>
-                    Rezept bearbeiten
-                </button>
-            )}
-
             {recipe.id !== null && recipe.externalId !== null && (
-                <button onClick={onDelete}>
-                    Löschen
-                </button>
+                <span className="saved-badge">
+                    <Icon svg={ACTION_ICONS.gespeichert} size={16}/>
+                    In deiner Sammlung
+                </span>
             )}
 
             {recipe.id !== null && recipe.externalId === null && (
-                <button onClick={onDelete}>
-                    Löschen
+                <button type="button" className="btn-icon has-tooltip" data-tooltip="Bearbeiten"
+                        aria-label="Rezept bearbeiten" onClick={() => navigate(`/recipes/${recipe.id}/edit`)}>
+                    <Icon svg={ACTION_ICONS.bearbeiten} size={20}/>
                 </button>
             )}
 
-            {message && <p role="status">{message}</p>}
+            {recipe.id !== null && (
+                <button type="button" className="btn-icon btn-icon-danger has-tooltip" data-tooltip="Löschen"
+                        aria-label="Rezept löschen" onClick={onDelete}>
+                    <Icon svg={ACTION_ICONS.loeschen} size={20}/>
+                </button>
+            )}
+
+            {message && <p className="status" role="status">{message}</p>}
         </div>
     )
 }

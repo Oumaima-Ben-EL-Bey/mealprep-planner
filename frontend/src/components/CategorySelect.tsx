@@ -10,7 +10,7 @@ const OPTIONS: [string, string][] = [["", "Alle"], ...Object.entries(CATEGORY_LA
 
 function CategorySelect({onChange, value}: CategorySelectProps) {
     return (
-        <div className="chips" role="group" aria-label="Kategorie">
+        <div className="chips chips-grid" role="group" aria-label="Kategorie">
             {OPTIONS.map(([key, label]) => (
                 <button
                     key={key || "all"}

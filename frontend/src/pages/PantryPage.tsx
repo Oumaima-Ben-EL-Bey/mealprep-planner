@@ -2,6 +2,7 @@ import type {PantryItem, PantryItemRequest} from "../types/pantry.ts";
 import {useEffect, useState} from "react";
 import {createPantryItem, deletePantryItem, getPantryItems, updatePantryItem} from "../api/pantryApi.ts";
 import PantryItemForm from "../components/PantryItemForm.tsx";
+import {SHOPPING_ICONS} from "../icons.ts";
 import PantryItemRow from "../components/PantryItemRow.tsx";
 
 function PantryPage() {
@@ -64,7 +65,7 @@ async function handleDelete(id:number){
             <div className={"page-header"}>
                 <h1>Vorrat</h1>
             </div>
-            <PantryItemForm submitLabel={"Hinzufügen"} clearAfterSubmit onSubmit={handleCreate}/>
+            <PantryItemForm submitLabel={"Hinzufügen"} submitIcon={SHOPPING_ICONS.hinzufuegen} clearAfterSubmit onSubmit={handleCreate}/>
 
             {error !== null && <p className={"alert-error"}>{error}</p>}
             {loading && <p className={"status"}>Vorrat wird geladen...</p>}

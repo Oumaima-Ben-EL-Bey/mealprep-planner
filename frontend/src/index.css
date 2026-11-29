@@ -97,7 +97,8 @@ main {
 
 /* Formulare und Buttons */
 input,
-select {
+select,
+textarea {
   font: inherit;
   padding: 10px 12px;
   border: 1px solid var(--color-border);
@@ -107,7 +108,8 @@ select {
 }
 
 input:focus,
-select:focus {
+select:focus,
+textarea:focus {
   outline: 2px solid var(--color-primary-soft);
   border-color: var(--color-primary);
 }
@@ -274,6 +276,7 @@ select:focus {
 }
 
 .recipe-card {
+  position: relative;
   display: block;
   overflow: hidden;
   border: 1px solid var(--color-border);
@@ -783,4 +786,700 @@ select:focus {
 
 .pantry .item-row .add-item-form {
   flex: 1;
+}
+
+/* ===== Finaler Styling-Durchgang ===== */
+
+/* Logo in der Navigation */
+.navbar {
+  align-items: center;
+}
+
+.navbar .brand {
+  margin-right: 24px;
+  padding: 0;
+}
+
+.navbar .brand:hover {
+  background: transparent;
+}
+
+.navbar .brand img {
+  display: block;
+  height: 40px;
+  width: auto;
+}
+
+/* Kategorien als Raster statt Scrollleiste */
+.chips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  overflow: visible;
+  padding: 0;
+}
+
+.chips-grid .chip {
+  justify-content: flex-start;
+  border-radius: var(--radius-small);
+  padding: 8px 12px;
+}
+
+/* Kopfzeile mit Titel links und Knopf rechts */
+.page-header-spread {
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.page-header .btn {
+  text-decoration: none;
+}
+
+.toolbar {
+  margin-bottom: 16px;
+}
+
+.chip-favorite.active {
+  border-color: var(--color-accent);
+  background: var(--color-accent-bg);
+  color: var(--color-accent);
+}
+
+/* Favoriten-Stern auf der Karte */
+.favorite-btn {
+  position: absolute;
+  color: var(--color-muted);
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow);
+  color: var(--color-muted);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.favorite-btn:hover {
+  transform: scale(1.1);
+  color: var(--color-accent);
+}
+
+.favorite-btn.active {
+  color: var(--color-accent);
+}
+
+/* Platzhalter für Rezepte ohne Bild: gleiche Form wie ein Foto */
+.recipe-card-placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: var(--color-sand);
+}
+
+.recipe-card-image.recipe-card-placeholder img {
+  width: 38%;
+  aspect-ratio: auto;
+  object-fit: contain;
+  opacity: 0.85;
+}
+
+/* Überraschungsgericht: rechts neben der Suche */
+.toolbar-spread {
+  justify-content: space-between;
+}
+
+.random-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+/* Modus-Auswahl: sieht aus wie Radio-Knöpfe, damit klar ist, dass sie nur auswählt */
+.mode-select {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+}
+
+.mode-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.mode-option::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--color-border-strong);
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.mode-option:hover {
+  color: var(--color-text);
+}
+
+.mode-option.selected {
+  background: var(--color-tag-bg);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.mode-option.selected::before {
+  border-color: var(--color-primary);
+  background: radial-gradient(var(--color-primary) 40%, transparent 45%);
+}
+
+/* Erklärung des Modus beim Darüberfahren */
+.mode-option::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  z-index: 20;
+  width: 240px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--color-text);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 0.15s ease;
+}
+
+.mode-option:hover::after,
+.mode-option:focus-visible::after {
+  opacity: 1;
+}
+
+/* Knöpfe auf der Detailseite */
+.detail-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.detail-header h1 {
+  margin: 0;
+}
+
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.detail-actions .btn {
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+/* Löschen nur als Umriss, voll rot erst beim Darüberfahren */
+.detail-actions .btn-danger {
+  background: transparent;
+  color: var(--color-accent);
+}
+
+.detail-actions .btn-danger:hover {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.detail-actions .status {
+  margin: 0;
+}
+
+/* Rezeptformular */
+.recipe-form-page {
+  max-width: 680px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.recipe-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  font-weight: 400;
+  font-size: 16px;
+}
+
+.form-field textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.ingredient-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto;
+  gap: 8px;
+  font-weight: 400;
+}
+
+.btn-add {
+  align-self: flex-start;
+}
+
+.recipe-form > .btn[type='submit'] {
+  align-self: flex-start;
+  padding: 12px 24px;
+}
+
+/* Vorrat */
+.pantry {
+  max-width: 720px;
+}
+
+/* Kleiner Knopf nur mit Symbol, z. B. das X zum Abbrechen */
+.btn-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+  color: var(--color-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn-icon:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.pantry .item-row .add-item-form {
+  flex-wrap: nowrap;
+}
+
+/* Löschen-Symbol: rot beim Darüberfahren */
+.btn-icon-danger:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.btn-icon:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.btn-icon.btn-icon-danger:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Würfel-Animation im Knopf */
+.dice-loader {
+  width: 22px;
+  height: 22px;
+}
+
+/* Tooltip der Symbol-Knöpfe unter dem Knopf, damit er nicht über den Titel ragt */
+.detail-actions .has-tooltip::after {
+  top: calc(100% + 6px);
+  bottom: auto;
+}
+
+/* Navigationspunkte nicht umbrechen */
+.navbar a {
+  white-space: nowrap;
+}
+
+/* Schmalere Fenster: Navigation enger, damit nichts seitlich herausragt */
+@media (max-width: 1200px) {
+  .navbar {
+    padding: 10px 16px;
+  }
+
+  .navbar a {
+    padding: 8px 10px;
+  }
+
+  .navbar .brand {
+    margin-right: 8px;
+  }
+
+  .navbar .brand img {
+    height: 34px;
+  }
+}
+
+/* ===== Wochenplan mit mehr Farbe ===== */
+:root {
+  --color-gold: #e0a03a;
+  --color-lunch-bg: #fbf4e6;
+  --color-dinner-bg: #eef3ec;
+}
+
+.week-plan .page-header-spread {
+  margin-bottom: 20px;
+}
+
+/* Kopfzeile: Wochentage */
+.week-grid thead th {
+  padding: 14px 8px;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 15px;
+  letter-spacing: 0.2px;
+}
+
+.week-grid thead th:first-child {
+  background: var(--color-primary-dark);
+}
+
+.week-grid thead th.today {
+  background: var(--color-gold);
+  color: #fff;
+}
+
+.today-tag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Zeilen: Mittagessen warm, Abendessen grün */
+.meal-lunch th,
+.meal-lunch td {
+  background: var(--color-lunch-bg);
+}
+
+.meal-dinner th,
+.meal-dinner td {
+  background: var(--color-dinner-bg);
+}
+
+.week-grid td.today {
+  box-shadow: inset 2px 0 0 var(--color-gold), inset -2px 0 0 var(--color-gold);
+}
+
+.meal-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text);
+}
+
+.meal-lunch .meal-label .icon {
+  color: var(--color-sand-text);
+}
+
+.meal-dinner .meal-label .icon {
+  color: var(--color-primary);
+}
+
+.week-grid td {
+  height: 110px;
+  padding: 10px 8px;
+}
+
+/* Leerer Platz */
+.slot-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 100%;
+  min-height: 86px;
+  border: 1.5px dashed var(--color-border-strong);
+  background: rgba(255, 255, 255, 0.55);
+  font-size: 13px;
+}
+
+.slot-empty .icon {
+  color: var(--color-muted);
+}
+
+.slot-empty:hover .icon {
+  color: var(--color-primary);
+}
+
+/* Belegter Platz: weiße Karte mit farbigem Rand links */
+.slot-filled {
+  position: relative;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 86px;
+  padding: 10px 10px 10px 12px;
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+.meal-lunch .slot-filled {
+  border-left-color: var(--color-gold);
+}
+
+.slot-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.slot-title {
+  padding: 0 22px 0 0;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--color-text);
+}
+
+.slot-remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.slot-filled:hover .slot-remove,
+.slot-remove:focus-visible {
+  opacity: 1;
+}
+
+/* Gespeichert-Hinweis auf der Detailseite */
+.saved-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--color-tag-bg);
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Symbol-Knöpfe in Listenzeilen */
+.row-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.row-actions .has-tooltip::after {
+  top: calc(100% + 6px);
+  bottom: auto;
+  z-index: 5;
+}
+
+/* Symbole in der Modus-Auswahl */
+.mode-option .icon {
+  color: inherit;
+}
+
+/* ===== Fenster (Bestätigen und Rezeptauswahl) ===== */
+.confirm-dialog-overlay,
+.modal-backdrop {
+  background: rgba(31, 42, 36, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.confirm-dialog {
+  max-width: 400px;
+  padding: 28px 28px 22px;
+  text-align: center;
+  border-top: 4px solid var(--color-accent);
+  animation: dialog-in 0.18s ease-out;
+}
+
+.confirm-dialog-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: var(--color-accent-bg);
+  color: var(--color-accent);
+}
+
+.confirm-dialog p {
+  line-height: 1.5;
+}
+
+.confirm-dialog-actions {
+  justify-content: center;
+}
+
+.modal {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: dialog-in 0.18s ease-out;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-tag-bg);
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--color-primary-dark);
+}
+
+.modal .picker-list {
+  margin: 0;
+  padding: 14px 16px 18px;
+  overflow-y: auto;
+}
+
+.modal .status,
+.modal .alert-error {
+  margin: 14px 16px 0;
+}
+
+.picker-item {
+  justify-content: flex-start;
+  padding: 8px 12px 8px 8px;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+
+.picker-item:hover {
+  transform: translateX(2px);
+}
+
+.picker-item .badge {
+  margin-left: auto;
+}
+
+.picker-title {
+  font-weight: 500;
+}
+
+.picker-thumb {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-small);
+  object-fit: cover;
+}
+
+.picker-thumb-placeholder {
+  display: grid;
+  place-items: center;
+  background: var(--color-sand);
+}
+
+.picker-thumb-placeholder img {
+  width: 24px;
+  height: 24px;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Lange deutsche Wörter mit Trennstrich umbrechen statt mitten im Wort */
+.slot-title {
+  overflow-wrap: normal;
+  hyphens: auto;
+}
+
+/* Suche und Überraschungsgericht passen in eine Zeile */
+.toolbar-spread .search-bar input {
+  width: 260px;
+}
+
+.mode-option {
+  padding: 6px 9px;
+}
+
+/* Zurück-Link als Knopf (Detailseite) */
+button.back-link {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
 }

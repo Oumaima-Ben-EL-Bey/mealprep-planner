@@ -7,13 +7,8 @@ import SearchBar from "../components/SearchBar.tsx";
 import CategorySelect from "../components/CategorySelect.tsx";
 import {useNavigate} from "react-router-dom";
 import Icon from "../components/Icon.tsx";
-import {UI_ICONS} from "../icons.ts";
-
-const RANDOM_MODES: { mode: RandomMode, label: string, hint: string }[] = [
-    {mode: "ADVENTURE", label: "Abenteuer", hint: "Irgendein Gericht aus aller Welt. Es kann auch mal Frühstück zum Abendessen geben."},
-    {mode: "CATEGORY", label: "Passend", hint: "Ein Zufallsgericht aus der Kategorie, die unten ausgewählt ist."},
-    {mode: "PANTRY", label: "Aus dem Vorrat", hint: "Ein Gericht mit etwas, das du schon zu Hause hast. So landet weniger im Müll."},
-];
+import RandomModeSelect from "../components/RandomModeSelect.tsx";
+import {DICE_LOADER, UI_ICONS} from "../icons.ts";
 
 function DiscoverPage() {
     const [recipes, setRecipes] = useState<RecipeSummary[]>([]);
@@ -63,24 +58,21 @@ function DiscoverPage() {
     return (
         <div>
             <h1>Rezepte entdecken</h1>
-            <div className="toolbar">
+            <div className="toolbar toolbar-spread">
                 <SearchBar onSearch={handleSearch}/>
-                <button type="button" className="btn btn-warm" onClick={handleRandom} disabled={rolling}><Icon svg={UI_ICONS.ueberraschung} size={18}/>Überraschungsgericht</button>
-            </div>
-            <div className="chips" role="group" aria-label="Zufallsmodus">
-                {RANDOM_MODES.map((option) => (
-                    <button key={option.mode} type="button"
-                            className={option.mode === randomMode ? "chip active" : "chip"}
-                            aria-pressed={option.mode === randomMode}
-                            onClick={() => {
-                                setRandomMode(option.mode);
-                                setRandomError(null);
-                            }}>
-                        {option.label}
+                <div className="random-control">
+                    <RandomModeSelect value={randomMode} onChange={(mode) => {
+                        setRandomMode(mode);
+                        setRandomError(null);
+                    }}/>
+                    <button type="button" className="btn btn-warm" onClick={handleRandom} disabled={rolling}>
+                        {rolling
+                            ? <img className="dice-loader" src={DICE_LOADER} alt=""/>
+                            : <Icon svg={UI_ICONS.ueberraschung} size={18}/>}
+                        {rolling ? "Wird gewürfelt …" : "Überraschungsgericht"}
                     </button>
-                ))}
+                </div>
             </div>
-            <p className="hint">{RANDOM_MODES.find((option) => option.mode === randomMode)?.hint}</p>
             {randomError && <p className="alert-error">{randomError}</p>}
             <CategorySelect value={category} onChange={handleCategory}/>
             {loading ? <p className="status">Rezepte werden geladen …</p> : error ? <p className="alert-error">{error}</p> :

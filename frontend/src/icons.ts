@@ -17,6 +17,26 @@ import erledigteLoeschen from './assets/icons/einkaufsliste/erledigte-loeschen.s
 import quelleManuell from './assets/icons/einkaufsliste/quelle-manuell.svg?raw'
 import quelleWochenplan from './assets/icons/einkaufsliste/quelle-wochenplan.svg?raw'
 import leereListe from './assets/icons/einkaufsliste/leer-illustration.svg'
+// Aktionen: als Text, damit sie die Textfarbe übernehmen
+import bearbeiten from './assets/icons/aktionen/bearbeiten.svg?raw'
+import loeschen from './assets/icons/aktionen/loeschen.svg?raw'
+import rezeptErstellen from './assets/icons/aktionen/rezept-erstellen.svg?raw'
+import favoritAn from './assets/icons/aktionen/favorit-an.svg?raw'
+import favoritAus from './assets/icons/aktionen/favorit-aus.svg?raw'
+import speichern from './assets/icons/ueberraschung-sammlung/speichern.svg?raw'
+import gespeichert from './assets/icons/ueberraschung-sammlung/gespeichert.svg?raw'
+import modusAbenteuer from './assets/icons/ueberraschung-sammlung/modus-abenteuer.svg?raw'
+import modusKategorie from './assets/icons/ueberraschung-sammlung/modus-kategorie.svg?raw'
+import modusVorrat from './assets/icons/ueberraschung-sammlung/modus-vorrat.svg?raw'
+// Wochenplan
+import mittagessen from './assets/icons/wochenplan/mittagessen.svg?raw'
+import abendessen from './assets/icons/wochenplan/abendessen.svg?raw'
+import heute from './assets/icons/wochenplan/heute.svg?raw'
+import planLeeren from './assets/icons/wochenplan/plan-leeren.svg?raw'
+import slotHinzufuegen from './assets/icons/wochenplan/slot-hinzufuegen.svg?raw'
+// Logo und Würfel-Animation als Bild-Dateien
+import logoNavbar from './assets/icons/logo/logo-c-navbar.svg'
+import wuerfelLoader from './assets/icons/animation/wuerfel-loader.gif'
 
 // Kategorie-Icons haben feste Farben und werden als Bild eingebunden
 import alle from './assets/icons/kategorien/alle.svg'
@@ -50,6 +70,22 @@ export const SHOPPING_ICONS = {
 }
 
 export const EMPTY_SHOPPING_LIST_IMAGE = leereListe
+
+export const ACTION_ICONS = {bearbeiten, loeschen, rezeptErstellen, favoritAn, favoritAus, speichern, gespeichert}
+
+export const RANDOM_MODE_ICONS: Record<string, string> = {
+    ADVENTURE: modusAbenteuer,
+    CATEGORY: modusKategorie,
+    PANTRY: modusVorrat,
+}
+
+export const WEEK_PLAN_ICONS = {mittagessen, abendessen, heute, planLeeren, slotHinzufuegen}
+
+export const MEAL_TYPE_ICONS: Record<string, string> = {LUNCH: mittagessen, DINNER: abendessen}
+
+export const LOGO_NAVBAR = logoNavbar
+
+export const DICE_LOADER = wuerfelLoader
 
 export const ALL_CATEGORIES_ICON = alle
 
