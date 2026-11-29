@@ -11,10 +11,7 @@ import org.springframework.stereotype.Service;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-import java.util.ArrayList;
-import java.util.HexFormat;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
@@ -68,6 +65,8 @@ public class TranslationService {
         }
 
         try {
+            // Gleiche Texte kommen in einem Rezept öfter vor ("1 EL"), jeden Hash nur einmal speichern
+            Set<String> saved = new HashSet<>();
             for (int start = 0; start < missing.size(); start += BATCH_SIZE) {
                 List<Integer> batch = missing.subList(start, Math.min(start + BATCH_SIZE, missing.size()));
                 List<String> translated = deepLClient.translate(
@@ -75,10 +74,12 @@ public class TranslationService {
                 for (int j = 0; j < batch.size(); j++) {
                     int index = batch.get(j);
                     result.set(index, translated.get(j));
-                    save(hashes.get(index), translated.get(j));
+                    if (saved.add(hashes.get(index))) {
+                        save(hashes.get(index), translated.get(j));
+                    }
                 }
             }
-        } catch (RuntimeException e) {
+        }catch (RuntimeException e) {
             log.warn("Übersetzung fehlgeschlagen, Originaltext wird angezeigt", e);
         }
         return result;
