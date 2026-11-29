@@ -29,7 +29,7 @@ public class RecipeService {
     private final ExternalRecipeService externalRecipeService;
     private final MealPlanEntryRepository mealPlanEntryRepository;
 
-    public RecipeService(RecipeRepository recipeRepository, RecipeMapper recipeMapper,
+    public RecipeService(RecipeRepository recipeRepository, RecipeMapper recipeMapper, ExternalRecipeService externalRecipeService,
                          MealPlanEntryRepository mealPlanEntryRepository) {
         this.recipeRepository = recipeRepository;
         this.recipeMapper = recipeMapper;
@@ -88,7 +88,7 @@ public class RecipeService {
             throw new ConflictException("Rezept ist bereits in deiner Sammlung");
         }
 
-        RecipeDetailDto externalRecipe = externalRecipeService.getDetails(mealDbId);
+        RecipeDetailDto externalRecipe = externalRecipeService.getDetailsInGerman(mealDbId);
 
         Recipe recipe = recipeMapper.toEntity(externalRecipe);
 
@@ -146,4 +146,3 @@ public class RecipeService {
     }
 
 }
-
