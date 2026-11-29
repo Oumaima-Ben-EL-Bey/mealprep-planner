@@ -109,17 +109,10 @@ function RecipeDetailPage() {
                 )}
             </div>
 
-            {/*Button wird nur angezeigt wenn es unser eigenes rezept ist von dort aus können wir editieren*/}
-            {recipe.id !== null && <button
-                onClick={() => navigate(`/recipes/${recipe.id}/edit`)}>Bearbeiten</button>}
 
-
-            {/*Button fürs Löschen*/}
-            {recipe.id !== null && <button
-                onClick={openDeleteDialog}>Löschen</button>}
             <RecipeActions
                 recipe={recipe}
-                onDelete={() => setShowDeleteDialog(true)}
+                onDelete={openDeleteDialog}
                 onSaved={setRecipe}
             />
 
