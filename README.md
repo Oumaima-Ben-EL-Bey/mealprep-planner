@@ -1,6 +1,18 @@
-# MealPrep Planner
+# MahlZeit
 
-Full-stack meal planning app: search recipes via TheMealDB, manage your own collection, plan your week and generate a shopping list that checks your pantry. Spring Boot, PostgreSQL, React with TypeScript, Docker.
+*Planen. Kochen. Einkaufen.* Our MealPrep Planner for Mini Projekt 2 of the FI Java Academy (Oumaima, Arona, Sofiia).
+
+Full-stack meal planning app: search recipes via TheMealDB, manage your own collection, plan your week and generate a shopping list that checks your pantry. Spring Boot, PostgreSQL, React with TypeScript, Docker. The whole interface is in German, recipes from TheMealDB are translated with DeepL.
+
+## What the app can do
+
+| Page | What it does |
+|---|---|
+| **Entdecken** | Search TheMealDB by term, category or both, recipe details, save a recipe to the collection, surprise dish in three modes (Abenteuer, Passend, Aus dem Vorrat) |
+| **Meine Rezepte** | Saved and own recipes, create, edit, delete, favourites, filter by title, category and favourites |
+| **Wochenplan** | Monday to Sunday, lunch and dinner, assign, replace, remove, clear the whole week |
+| **Einkaufsliste** | Generated from the week plan, same ingredients grouped and amounts added up, items already in the pantry are marked, tick off, add items by hand, delete ticked items |
+| **Vorrat** | Pantry items: add, edit, delete |
 
 ## Getting started
 
@@ -12,6 +24,7 @@ You need: Git, Java 21, Node.js, Docker Desktop, IntelliJ.
    cd mealprep-planner
    ```
 2. **Create your `.env`**: copy `.env.example` to `.env` in the top folder. `.env` is never committed.
+   - `DEEPL_API_KEY` is optional. Without a key the app still works, recipes from TheMealDB just stay in English. A free key from the DeepL API Free plan ends in `:fx`. Never put the key into code, a commit or a pull request.
 3. **Start the database** (Docker Desktop must be running)
    ```
    docker compose up -d db
@@ -51,6 +64,20 @@ When you go back to developing, stop the two app containers (the database keeps 
 docker compose stop backend frontend
 ```
 To stop everything: `docker compose down`. Never add `-v`, that deletes the database with all data.
+
+## Demo data
+
+For the presentation the app needs the same starting state on every machine: five recipes (three saved from TheMealDB, two own ones), two favourites, five pantry items and a filled week plan. The shopping list stays empty, it is generated live.
+
+The script **deletes all recipes, the week plan, the pantry and the shopping list**, then creates the demo data again. Run it from the top folder while the app is running:
+```
+node scripts/demo-data.mjs
+```
+That talks to the Docker app on port 8081. If the backend runs in IntelliJ instead:
+```
+node scripts/demo-data.mjs http://localhost:8080
+```
+Run it again after every rehearsal to get back to the starting state. Saving the TheMealDB recipes needs internet, and a DeepL key for German names.
 
 ## How we work with Git
 
