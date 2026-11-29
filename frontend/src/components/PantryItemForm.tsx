@@ -1,10 +1,12 @@
 import type {PantryItemFormProps} from "../types/pantry.ts";
 import {type SyntheticEvent, useState} from "react";
+import Icon from "./Icon.tsx";
 
 function PantryItemForm({
                             initialName = "",
                             initialMeasure = null,
                             submitLabel,
+                            submitIcon,
                             clearAfterSubmit = false,
                             onSubmit,
                             onCancel
@@ -38,7 +40,7 @@ function PantryItemForm({
         <div>
             <form className={"add-item-form"} onSubmit={handleSubmit}>
                 <input type={"text"} value={name} onChange={(event) => setName(event.target.value)}
-                       placeholder={"Name, z. B. r"} aria-label={"Name"}/>
+                       placeholder={"Name, z. B. Reis"} aria-label={"Name"}/>
                 <input
                     type="text"
                     value={measure}
@@ -46,10 +48,14 @@ function PantryItemForm({
                     placeholder="Menge, z. B. 1 kg"
                     aria-label="Menge"
                 />
-                <button type={"submit"} className={"btn"}>{submitLabel}</button>
+                <button type={"submit"} className={submitIcon ? "btn btn-secondary" : "btn"}>
+                    {submitIcon && <Icon svg={submitIcon} size={18}/>}
+                    {submitLabel}
+                </button>
                 {onCancel !== undefined && (
-                    <button type={"button"} className={"btn btn-secondary"} onClick={onCancel}>
-                        Abbrechen
+                    <button type={"button"} className={"btn-icon"} onClick={onCancel}
+                            aria-label={"Abbrechen"} title={"Abbrechen"}>
+                        ✕
                     </button>
                 )}
             </form>

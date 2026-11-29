@@ -2,7 +2,7 @@ import type {RecipeSummary} from "../types/recipe.ts";
 import {categoryLabel, regionLabel} from "../labels.ts";
 import {Link} from "react-router-dom";
 import Icon from "./Icon.tsx";
-import {CATEGORY_ICONS, UI_ICONS} from "../icons.ts";
+import {ACTION_ICONS, ALL_CATEGORIES_ICON, CATEGORY_ICONS, UI_ICONS} from "../icons.ts";
 
 interface RecipeCardProps {
     recipe: RecipeSummary,
@@ -28,12 +28,17 @@ function RecipeCard({recipe, onToggleFavorite}: RecipeCardProps) {
                             event.preventDefault();
                             onToggleFavorite(recipe);
                         }}>
-                    {recipe.favorite ? "★" : "☆"}
+                    <Icon svg={recipe.favorite ? ACTION_ICONS.favoritAn : ACTION_ICONS.favoritAus} size={20}/>
                 </button>
             )}
-            {recipe.imageUrl !== null && (
+            {/* Eigene Rezepte ohne Bild bekommen das Kategorie-Symbol, damit alle Karten gleich aussehen */}
+            {recipe.imageUrl ? (
                 <div className="recipe-card-image">
                     <img src={recipe.imageUrl} alt={recipe.title}/>
+                </div>
+            ) : (
+                <div className="recipe-card-image recipe-card-placeholder">
+                    <img src={CATEGORY_ICONS[recipe.category] ?? ALL_CATEGORIES_ICON} alt=""/>
                 </div>
             )}
             <div className="recipe-card-body">

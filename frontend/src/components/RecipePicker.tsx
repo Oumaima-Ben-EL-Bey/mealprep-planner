@@ -3,6 +3,7 @@ import {useEffect, useState} from "react";
 import type {RecipeSummary} from "../types/recipe.ts";
 import {getRecipes} from "../api/recipeApi.ts";
 import {categoryLabel} from "../labels.ts";
+import {ALL_CATEGORIES_ICON, CATEGORY_ICONS} from "../icons.ts";
 
 function RecipePicker({onSelect, onCancel}: RecipePickerProps) {
     const [recipes, setRecipes] = useState<RecipeSummary[]>([]);
@@ -18,7 +19,10 @@ function RecipePicker({onSelect, onCancel}: RecipePickerProps) {
     return (
         <div className="modal-backdrop" onClick={onCancel}>
             <div className="modal" onClick={(event) => event.stopPropagation()}>
-                <h2>Rezept auswählen</h2>
+                <div className="modal-header">
+                    <h2>Rezept auswählen</h2>
+                    <button type="button" className="btn-icon" onClick={onCancel} aria-label="Schließen" title="Schließen">✕</button>
+                </div>
                 {loading && <p className="status">Rezepte werden geladen...</p>}
                 {error && <p className="alert-error">Rezepte können nicht geladen werden.</p>}
                 {!loading && !error && recipes.length === 0 && (
@@ -31,14 +35,19 @@ function RecipePicker({onSelect, onCancel}: RecipePickerProps) {
                         return (
                             <li key={id}>
                                 <button type="button" className="picker-item" onClick={() => onSelect(id)}>
-                                    <span>{recipe.title}</span>
+                                    {recipe.imageUrl
+                                        ? <img className="picker-thumb" src={recipe.imageUrl} alt=""/>
+                                        : <span className="picker-thumb picker-thumb-placeholder">
+                                            <img src={CATEGORY_ICONS[recipe.category] ?? ALL_CATEGORIES_ICON} alt=""/>
+                                        </span>}
+                                    <span className="picker-title">{recipe.title}</span>
                                     <span className="badge">{categoryLabel(recipe.category)}</span>
                                 </button>
                             </li>
                         )
                     })}
                 </ul>
-                <button type="button" className="btn btn-secondary" onClick={onCancel}>Abbrechen</button>
+
             </div>
         </div>
     );

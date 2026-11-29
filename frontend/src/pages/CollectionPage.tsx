@@ -5,6 +5,8 @@ import RecipeCardList from "../components/RecipeCardList.tsx";
 import {Link} from "react-router-dom";
 import SearchBar from "../components/SearchBar.tsx";
 import CategorySelect from "../components/CategorySelect.tsx";
+import Icon from "../components/Icon.tsx";
+import {ACTION_ICONS} from "../icons.ts";
 
 function CollectionPage() {
     const [recipes, setRecipes] = useState<RecipeSummary[]>([]);
@@ -57,57 +59,30 @@ function CollectionPage() {
 
     return (
         <div>
-            <div>
-                <div style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center"
-                }}>
-                    <h1>Meine Rezepte</h1>
-                    <Link
-                        to="/recipes/new"
-                        style={{
-                            backgroundColor: "#16a34a",
-                            color: "white",
-                            padding: "12px 20px",
-                            borderRadius: "8px",
-                            textDecoration: "none",
-                            fontWeight: "600",
-                            display: "inline-block"
-                        }}>
+            <div className="page-header page-header-spread">
+                <h1>Meine Rezepte</h1>
+                <Link to="/recipes/new" className="btn"><Icon svg={ACTION_ICONS.rezeptErstellen} size={18}/>Rezept erstellen</Link>
+            </div>
+            <p className="hint">Deine gespeicherten und selbst angelegten Rezepte.</p>
 
-                        + Rezept erstellen
-
-                    </Link>
-                </div>
+            <div className="toolbar">
                 <SearchBar onSearch={setTerm}/>
-                <CategorySelect value={category} onChange={setCategory}/>
                 <button type="button"
-                        className={onlyFavorites ? "chip active" : "chip"}
+                        className={onlyFavorites ? "chip chip-favorite active" : "chip chip-favorite"}
+                        aria-pressed={onlyFavorites}
                         onClick={() => setOnlyFavorites((current) => !current)}>
                     ★ Nur Favoriten
                 </button>
-                <p>Deine persönliche Sammlung...</p>
-
             </div>
-
+            <CategorySelect value={category} onChange={setCategory}/>
 
             {/* loading zeigen */}
-            {isLoading && (
-                <div style={{
-                    padding: "40px",
-                    textAlign: "center",
-                    backgroundColor: "#f9fafb",
-                    borderRadius: "12px"
-                }}>
-                    <p>Deine Rezepte werden geladen...</p>
-                </div>
-            )}
-            {error && <p>{error}</p>}
+            {isLoading && <p className="status">Deine Rezepte werden geladen …</p>}
+            {error && <p className="alert-error">{error}</p>}
 
             {/*wenn keine rezepte und wenn es nicht läd keine rezepte anzeigen */}
             {!isLoading && recipes.length === 0 && !error && (
-                <p>Du hast noch keine Rezepte.</p>)}
+                <p className="empty-state">Du hast noch keine Rezepte. Speichere eins unter Entdecken oder lege ein eigenes an.</p>)}
 
             {!isLoading && recipes.length > 0 && (
                 <RecipeCardList recipes={filterRecipes()} onToggleFavorite={handleFavoriteToggle}/>

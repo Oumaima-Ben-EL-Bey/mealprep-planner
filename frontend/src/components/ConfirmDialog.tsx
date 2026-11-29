@@ -1,15 +1,20 @@
+import Icon from "./Icon.tsx";
+import {ACTION_ICONS} from "../icons.ts";
+
 interface ConfirmDialogProps {
     title: string;
     message: string;
     onCancel: () => void;
     onConfirm: () => void;
+    confirmLabel?: string;
 }
 
-function ConfirmDialog({ title, message, onCancel, onConfirm }: ConfirmDialogProps) {
+function ConfirmDialog({ title, message, onCancel, onConfirm, confirmLabel = "Löschen" }: ConfirmDialogProps) {
     return (
         <div className="confirm-dialog-overlay">
-            <div className="confirm-dialog">
-                <h2>{title}</h2>
+            <div className="confirm-dialog" role="alertdialog" aria-labelledby="confirm-dialog-title">
+                <span className="confirm-dialog-icon"><Icon svg={ACTION_ICONS.loeschen} size={26}/></span>
+                <h2 id="confirm-dialog-title">{title}</h2>
                 <p>{message}</p>
 
                 <div className="confirm-dialog-actions">
@@ -18,7 +23,7 @@ function ConfirmDialog({ title, message, onCancel, onConfirm }: ConfirmDialogPro
                     </button>
 
                     <button className="btn btn-danger" onClick={onConfirm}>
-                        Löschen
+                        {confirmLabel}
                     </button>
                 </div>
             </div>

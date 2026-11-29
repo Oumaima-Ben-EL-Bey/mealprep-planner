@@ -97,7 +97,15 @@ function RecipeDetailPage() {
 
     return (
         <article className="detail">
-            <h1>{recipe.title}</h1>
+            <button type="button" className="back-link" onClick={() => navigate(-1)}>← Zurück</button>
+            <div className="detail-header">
+                <h1>{recipe.title}</h1>
+                <RecipeActions
+                    recipe={recipe}
+                    onDelete={openDeleteDialog}
+                    onSaved={setRecipe}
+                />
+            </div>
             {recipe.imageUrl && <img className="detail-image" src={recipe.imageUrl} alt={recipe.title}/>}
             <div className="card-meta">
                 <span className="badge">
@@ -110,11 +118,6 @@ function RecipeDetailPage() {
             </div>
 
 
-            <RecipeActions
-                recipe={recipe}
-                onDelete={openDeleteDialog}
-                onSaved={setRecipe}
-            />
 
 
             <h2 className="section-title"><Icon svg={UI_ICONS.zutaten} size={22}/>Zutaten</h2>
